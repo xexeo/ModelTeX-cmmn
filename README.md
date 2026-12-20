@@ -13,6 +13,18 @@ Casos, estágios, tarefas, marcos, eventos, sentries e arquivos de caso.
 
 Exemplo de aceitação: Um caso de atendimento com etapas discricionárias, um marco e critérios de entrada e saída.
 
-A primeira entrega terá escopo documentado, estilos TikZ e comandos de alto nível quando aplicáveis, fonte DocStrip, exemplo compilável em pdfLaTeX e LuaLaTeX e documentação do build. O README registrará a cobertura da especificação, a versão da dependência compartilhada e a licença usada na publicação.
+O pacote requer [ModelTeX-base](https://github.com/xexeo/ModelTeX-base) 0.6.5 ou posterior. O [manual](docs/manual.pdf) delimita a cobertura, descreve a API e contém os exemplos compilados.
+
+## Compilação e verificação
+
+```sh
+latex modeltex-cmmn.ins
+pdflatex -halt-on-error modeltex-cmmn-tests.tex
+lualatex -halt-on-error modeltex-cmmn-tests.tex
+pdflatex -halt-on-error modeltex-cmmn.dtx
+lualatex -halt-on-error modeltex-cmmn.dtx
+```
 
 [Página do projeto](https://xexeo.github.io/ModelTeX-cmmn/) · [Português](https://xexeo.github.io/ModelTeX-cmmn/pt/)
+
+Licença LPPL 1.3c ou posterior.

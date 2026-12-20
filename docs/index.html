@@ -23,7 +23,7 @@
         <p class="lead">Draw OMG CMMN 1.1 case diagrams on the ModelTeX OMG DD 1.1 core.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-cmmn">GitHub</a>
-          <a class="btn btn-secondary" href="#manual">Manual</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual</a>
           <a class="btn btn-secondary" href="#quick-reference">Quick Reference</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
@@ -32,15 +32,33 @@
     </section>
     <section class="alt" id="manual">
       <div class="wrap">
-        <h2 class="sec-title">Manual preview</h2>
+        <h2 class="sec-title">Case examples</h2>
         <p>A case plan organizes stages, tasks and milestones. Case file items provide the information that people and systems use to work on a case.</p>
         <p><a href="https://www.omg.org/spec/CMMN/1.1/">OMG CMMN 1.1</a></p>
+        <div class="cards-2">
+          <article class="card">
+            <h3>Minimal monochrome case</h3>
+            <div class="fig"><img src="ex-minimal.png" alt="Review task and acceptance milestone linked through an entry criterion" loading="lazy"></div>
+          </article>
+          <article class="card">
+            <h3>Service request case</h3>
+            <div class="fig"><img src="ex-service.png" alt="Stage with a discretionary task, milestone, and entry and exit criteria" loading="lazy"></div>
+          </article>
+        </div>
       </div>
     </section>
     <section id="quick-reference">
       <div class="wrap">
         <h2 class="sec-title">Quick Reference</h2>
         <p>Dashed task borders identify discretionary items. Open and solid diamonds mark entry and exit criteria on the boundary of a plan item.</p>
+        <pre><code>\begin{cmmncase}[monochrome]
+  \CMMNCase{case}{review,accepted}{Service request}
+  \CMMNOnPart{review.east}{accepted.ready}{complete}
+  \CMMNEntry{accepted}{ready}{west}
+  \CMMNTask[at={(0,0)}]{review}{Review request}
+  \CMMNMilestone[at={(5,0)}]{accepted}{Request accepted}
+\end{cmmncase}</code></pre>
+        <p><a href="https://github.com/xexeo/ModelTeX-cmmn/blob/main/cmmn-service.tex">Service request LaTeX source</a></p>
       </div>
     </section>
   </main>
