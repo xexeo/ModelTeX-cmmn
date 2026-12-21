@@ -1,11 +1,12 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-cmmn}[2026/12/20 v0.1.0-dev Case management diagrams]
+\ProvidesPackage{modeltex-cmmn}[2026/12/21 v0.1.0 Case management diagrams]
 \RequirePackage{modeltex-basic}[2026/12/20]
 \usetikzlibrary{shapes.misc,shapes.geometric}
 \definecolor{cmmn ink}{HTML}{4654A0}
 \tikzset{
   cmmn plan item/.style={modeltex node,draw=cmmn ink,fill=cmmn ink!7},
-  cmmn task/.style={cmmn plan item,rounded corners=3pt,minimum width=20mm},
+  cmmn task/.style={cmmn plan item,rounded corners=3pt,inner xsep=6pt,
+    minimum width=20mm},
   cmmn milestone/.style={cmmn plan item,rounded rectangle,inner xsep=7pt,
     minimum width=20mm},
   cmmn event/.style={circle,draw=cmmn ink,fill=white,double=white,
@@ -13,7 +14,7 @@
   cmmn file/.style={cmmn plan item,chamfered rectangle,
     chamfered rectangle corners=north east,chamfered rectangle xsep=4pt,
     chamfered rectangle ysep=4pt,path picture={
-      \draw[draw=black] ([xshift=-4pt]path picture bounding box.north east)
+      \draw ([xshift=-4pt]path picture bounding box.north east)
         -- ++(0,-4pt) -- ++(4pt,0);}},
   cmmn case frame/.style={rectangle,solid,draw=black,inner sep=8pt},
   cmmn case tab/.style={rectangle,draw=black,fill=white,anchor=south west,

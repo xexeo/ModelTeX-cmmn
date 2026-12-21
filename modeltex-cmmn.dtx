@@ -13,7 +13,7 @@
 % \fi
 % \title{ModelTeX-cmmn}
 % \author{Geraldo Xexéo}
-% \date{20 December 2026}
+% \date{21 December 2026}
 % \maketitle
 % \tableofcontents
 %
@@ -28,7 +28,8 @@
 % containment, and DG styling and connectors.
 %
 % \section{Case plan diagrams}
-% The monochrome example shows an ordinary task and a milestone.
+% The minimal example shows an ordinary task and a milestone inside a case
+% plan model using the default blue-ink palette.
 % The task's completion event contributes to the milestone's entry
 % criterion. The dotted OnPart connector reaches the open diamond.
 % \VerbatimInput[fontsize=\footnotesize,breaklines]{cmmn-minimal.tex}
@@ -40,9 +41,21 @@
 % \VerbatimInput[fontsize=\footnotesize,breaklines]{cmmn-service.tex}
 % \begin{center}\input{cmmn-service.tex}\end{center}
 %
+% The monochrome claim-handling example exercises the pure black-and-white
+% \texttt{[monochrome]} option (\texttt{fill=white}, \texttt{draw=black},
+% \texttt{text=black}, zero accent colors) alongside a collapsed
+% discretionary stage and an undirected association connector for
+% print-ready academic figures.
+% \VerbatimInput[fontsize=\footnotesize,breaklines]{cmmn-monochrome.tex}
+% \begin{center}\diagramfit{\input{cmmn-monochrome.tex}}\end{center}
+%
 % \section{Reference}
 % \texttt{cmmncase} takes optional \texttt{modeltexdiagram} keys such as
 % \texttt{monochrome}, \texttt{name} and TikZ picture options.
+% Passing \texttt{monochrome} (or calling \cs{ModelTeXMonochrome}) forces
+% \texttt{fill=white}, \texttt{draw=black} and \texttt{text=black} on all
+% shapes and \texttt{draw=black}, \texttt{text=black} on all connectors
+% for pure black-and-white output.
 % Commands can appear before their target shapes. Use unique alphanumeric
 % identifiers with optional hyphens and underscores. Core diagnostics report
 % duplicate IDs, unresolved endpoints or model bindings and invalid group
@@ -87,7 +100,9 @@
 %
 % \subsection{Verification}
 % Extract the suite and examples with \texttt{latex modeltex-cmmn.ins}.
-% The complex case checks forward references, containment and named ports.
+% The suite compiles the minimal, service and monochrome examples, then
+% checks forward references, stage containment, collapsed stages,
+% associations and named ports.
 % The tests assert the resolved anchor, case geometry and suppression of
 % render operations for an unknown endpoint. They reuse identifiers in a
 % second view and draw plain TikZ after the views. The baseline skeleton
@@ -115,10 +130,13 @@
 \begin{document}
 \input{cmmn-minimal.tex}\par
 \input{cmmn-service.tex}\par
+\input{cmmn-monochrome.tex}\par
 \begin{cmmncase}[monochrome]
   \CMMNEntry{review}{ready}{west}
-  \CMMNStage{stage}{review}{Review}
+  \CMMNStage{stage}{review,sub}{Review}
   \CMMNTask[at={(1,0)}]{review}{Review}
+  \CMMNCollapsedStage[at={(4.5,0)},discretionary]{sub}{Audit}
+  \CMMNAssociation{review.east}{sub.west}{}
   \ModelTeXViewAnnotation{\CMMNTestCheck}
 \end{cmmncase}\par
 \ExplSyntaxOn
@@ -139,7 +157,7 @@
 % \fi
 % \iffalse
 %<*minimal>
-\begin{cmmncase}[monochrome]
+\begin{cmmncase}
   \CMMNCase{case}{review,accepted}{Service request}
   \CMMNOnPart{review.east}{accepted.ready}{complete}
   \CMMNEntry{accepted}{ready}{west}
@@ -167,13 +185,36 @@
 \end{cmmncase}
 %</complex>
 % \fi
+% \iffalse
+%<*monochrome>
+\begin{cmmncase}[monochrome]
+  \CMMNOnPart{claim.east}{triage.in}{file}
+  \CMMNOnPart{triage.east}{assess.ready}{complete}
+  \CMMNOnPart{assess.east}{decision.done}{complete}
+  \CMMNOnPart[route=hv]{esc.east}{investigate.timeout}{occur}
+  \CMMNAssociation{assess.south}{consult.north}{}
+  \CMMNEntry{triage}{in}{west}
+  \CMMNEntry{assess}{ready}{west}
+  \CMMNEntry{decision}{done}{west}
+  \CMMNExit{investigate}{timeout}{south west}
+  \CMMNCaseFileItem[at={(0,0.4)}]{claim}{Claim file}
+  \CMMNTask[at={(3.2,0.4)}]{triage}{Triage claim}
+  \CMMNTask[at={(6.8,0.4)}]{assess}{Assess loss}
+  \CMMNCollapsedStage[at={(6.8,-1.8)},discretionary]{consult}{Specialist review}
+  \CMMNMilestone[at={(10.5,0.4)},minimum width=24mm]{decision}{Settled}
+  \CMMNEvent[at={(0,-3.6)},label=above:Timeout]{esc}{}
+  \CMMNStage{investigate}{assess,consult,decision}{Investigation}
+  \CMMNCase{case}{claim,triage,investigate,esc}{Insurance claim}
+\end{cmmncase}
+%</monochrome>
+% \fi
 % \section{Annotated implementation}
 % \iffalse
 %<*package>
 % \fi
 %    \begin{CMMNManualCode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-cmmn}[2026/12/20 v0.1.0-dev Case management diagrams]
+\ProvidesPackage{modeltex-cmmn}[2026/12/21 v0.1.0 Case management diagrams]
 \RequirePackage{modeltex-basic}[2026/12/20]
 %    \end{CMMNManualCode}
 %
@@ -185,7 +226,8 @@
 \definecolor{cmmn ink}{HTML}{4654A0}
 \tikzset{
   cmmn plan item/.style={modeltex node,draw=cmmn ink,fill=cmmn ink!7},
-  cmmn task/.style={cmmn plan item,rounded corners=3pt,minimum width=20mm},
+  cmmn task/.style={cmmn plan item,rounded corners=3pt,inner xsep=6pt,
+    minimum width=20mm},
   cmmn milestone/.style={cmmn plan item,rounded rectangle,inner xsep=7pt,
     minimum width=20mm},
   cmmn event/.style={circle,draw=cmmn ink,fill=white,double=white,
@@ -193,7 +235,7 @@
   cmmn file/.style={cmmn plan item,chamfered rectangle,
     chamfered rectangle corners=north east,chamfered rectangle xsep=4pt,
     chamfered rectangle ysep=4pt,path picture={
-      \draw[draw=black] ([xshift=-4pt]path picture bounding box.north east)
+      \draw ([xshift=-4pt]path picture bounding box.north east)
         -- ++(0,-4pt) -- ++(4pt,0);}},
   cmmn case frame/.style={rectangle,solid,draw=black,inner sep=8pt},
   cmmn case tab/.style={rectangle,draw=black,fill=white,anchor=south west,

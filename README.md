@@ -1,30 +1,32 @@
-![ModelTeX-cmmn](logo.svg)
+<p align="center"><img src="logo.svg" alt="ModelTeX-cmmn logo" width="440"></p>
 
 # ModelTeX-cmmn
 
-Pacote planejado da família [ModelTeX](https://github.com/xexeo/ModelTeX) para diagramas em LaTeX/TikZ.
+> **Status:** Released (`v0.1.0`) — part of the [ModelTeX](https://xexeo.github.io/ModelTeX/) family.
 
-**Estado:** em desenvolvimento.
-**Norma de referência:** [CMMN 1.1](https://www.omg.org/spec/CMMN/1.1).
+LaTeX / TikZ package for **OMG Case Management Model and Notation (CMMN 1.1)** diagrams — cases (`\CMMNCase`), expanded and collapsed stages (`\CMMNStage`, `\CMMNCollapsedStage`), tasks (`\CMMNTask`, including `discretionary`), milestones (`\CMMNMilestone`), event listeners (`\CMMNEvent`), case file items (`\CMMNCaseFileItem`), entry and exit criteria (`\CMMNEntry`, `\CMMNExit`), OnPart connectors (`\CMMNOnPart`), and associations (`\CMMNAssociation`) — built natively on [ModelTeX-base](https://github.com/xexeo/ModelTeX-base) (OMG Diagram Definition 1.1), with built-in pure black-and-white `[monochrome]` output.
 
-## Primeiro incremento
+- **Web page (EN):** https://xexeo.github.io/ModelTeX-cmmn/
+- **Página web (PT-BR):** https://xexeo.github.io/ModelTeX-cmmn/pt/
+- **Manual (PDF):** [`docs/manual.pdf`](docs/manual.pdf)
+- **Standalone examples:** [`examples/`](examples/)
+- **Norma de referência:** [OMG CMMN 1.1](https://www.omg.org/spec/CMMN/1.1/) · [OMG DD 1.1](https://www.omg.org/spec/DD/1.1/)
 
-Casos, estágios, tarefas, marcos, eventos, sentries e arquivos de caso.
+## Build and Verify
 
-Exemplo de aceitação: Um caso de atendimento com etapas discricionárias, um marco e critérios de entrada e saída.
-
-O pacote requer [ModelTeX-base](https://github.com/xexeo/ModelTeX-base) 0.6.5 ou posterior. O [manual](docs/manual.pdf) delimita a cobertura, descreve a API e contém os exemplos compilados.
-
-## Compilação e verificação
+Requires `modeltex-base` v0.6.5+ on `TEXINPUTS`:
 
 ```sh
-latex modeltex-cmmn.ins
-pdflatex -halt-on-error modeltex-cmmn-tests.tex
-lualatex -halt-on-error modeltex-cmmn-tests.tex
-pdflatex -halt-on-error modeltex-cmmn.dtx
-lualatex -halt-on-error modeltex-cmmn.dtx
+latex -interaction=nonstopmode -halt-on-error modeltex-cmmn.ins
+pdflatex -interaction=nonstopmode -halt-on-error modeltex-cmmn-tests.tex
+lualatex -interaction=nonstopmode -halt-on-error modeltex-cmmn-tests.tex
+lualatex -interaction=nonstopmode -halt-on-error modeltex-cmmn.dtx
 ```
 
-[Página do projeto](https://xexeo.github.io/ModelTeX-cmmn/) · [Português](https://xexeo.github.io/ModelTeX-cmmn/pt/)
+## Author
 
-Licença LPPL 1.3c ou posterior.
+**Geraldo Xexéo**  
+Programa de Engenharia de Sistemas e Computação, COPPE  
+Universidade Federal do Rio de Janeiro  
+
+License: LPPL 1.3c or later.

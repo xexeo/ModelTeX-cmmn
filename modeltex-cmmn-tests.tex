@@ -17,10 +17,13 @@
 \begin{document}
 \input{cmmn-minimal.tex}\par
 \input{cmmn-service.tex}\par
+\input{cmmn-monochrome.tex}\par
 \begin{cmmncase}[monochrome]
   \CMMNEntry{review}{ready}{west}
-  \CMMNStage{stage}{review}{Review}
+  \CMMNStage{stage}{review,sub}{Review}
   \CMMNTask[at={(1,0)}]{review}{Review}
+  \CMMNCollapsedStage[at={(4.5,0)},discretionary]{sub}{Audit}
+  \CMMNAssociation{review.east}{sub.west}{}
   \ModelTeXViewAnnotation{\CMMNTestCheck}
 \end{cmmncase}\par
 \ExplSyntaxOn
